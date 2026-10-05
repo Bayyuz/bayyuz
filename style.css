@@ -1,0 +1,708 @@
+/* ==========================================================
+   Table of contents
+   1. Design tokens + reset
+   2. Shared pieces (container, button, tag, section)
+   3. Intro
+   4. Reveal animation
+   5. Navbar
+   6. Hero + profile card
+   7. About
+   8. Experience
+   9. Skills
+   10. Featured project
+   11. Contact + footer
+   ========================================================== */
+
+
+/* ---------- 1. Design tokens + reset ---------- */
+:root {
+  --color-bg: #000000;
+  --color-surface: #080808;
+  --color-text: #d9d0c5;
+  --color-text-muted: #7d7973;
+  --color-text-faint: #55524d;
+  --color-border: #1c1b1a;
+
+  --font-display: "Kaisei Tokumin", Georgia, serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --container-width: 1160px;
+  --navbar-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* so sections don't hide under the sticky navbar */
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 2. Shared pieces ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.button--primary {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  color: #000000;
+}
+
+.button--primary:hover {
+  background-color: #ffffff;
+}
+
+.button--outline:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-text-faint);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.section {
+  padding: 120px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.section__label {
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.section__title {
+  margin-bottom: 40px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+
+/* ---------- 3. Intro ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Last step: the whole black screen slides up */
+.intro--leave {
+  transform: translateY(-100%);
+}
+
+.intro__word-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 0 12px;
+}
+
+.intro__word {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* Before the font is ready the word stays hidden, then it fades in */
+.intro--waiting .intro__word {
+  opacity: 0;
+}
+
+.intro--first .intro__word {
+  animation: intro-fade-in 0.8s ease both;
+}
+
+/* The box that covers the word */
+.intro__box {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Box grows from the left and covers the word */
+.intro--cover .intro__box {
+  transform: scaleX(1);
+}
+
+/* Box shrinks towards the right and uncovers the new word */
+.intro--reveal .intro__box,
+.intro--leave .intro__box {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+@keyframes intro-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 4. Reveal animation ----------
+   Anything with class "reveal" is invisible until script.js adds
+   "ready" to <body>. Each element sets its own --delay in the HTML. */
+.reveal {
+  opacity: 0;
+}
+
+body.ready .reveal {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 5. Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--navbar-height);
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.navbar__logo {
+  width: 28px;
+  height: auto; /* keeps the logo's proportions */
+}
+
+.navbar__links {
+  display: flex;
+  gap: 32px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.navbar__links a:hover {
+  color: var(--color-text);
+}
+
+.navbar__badge {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+
+/* ---------- 6. Hero + profile card ---------- */
+.hero {
+  padding: 40px 0 140px;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: start;
+}
+
+.hero__label {
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.hero__name {
+  margin-bottom: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 4.75rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.hero__tagline {
+  max-width: 440px;
+  margin-bottom: 36px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* --- profile card --- */
+.profile-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.profile-card__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-card__caption {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.profile-card__handle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.profile-card__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 14px;
+  border-right: 1px solid var(--color-border);
+}
+
+.profile-card__stat:last-child {
+  border-right: none;
+}
+
+.profile-card__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.profile-card__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.profile-card__terminal {
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.profile-card__row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  padding: 5px 0;
+}
+
+.profile-card__row dt { color: var(--color-text-faint); }
+.profile-card__row dd { color: var(--color-text); }
+
+.profile-card__bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 6px;
+}
+
+.profile-card__bar span:nth-child(1) { background-color: #d9d0c5; }
+.profile-card__bar span:nth-child(2) { background-color: #4a4640; }
+.profile-card__bar span:nth-child(3) { background-color: #2a2825; }
+.profile-card__bar span:nth-child(4) { background-color: #ffffff; }
+
+
+/* ---------- 7. About ---------- */
+.about {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.about__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text-faint);
+}
+
+.about__text {
+  max-width: 720px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+
+/* ---------- 8. Experience ---------- */
+.experience {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.experience:last-child {
+  border-bottom: none;
+}
+
+.experience__index {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-faint);
+}
+
+.experience__period,
+.experience__company {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+}
+
+.experience__company {
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.experience__role {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.experience__description {
+  max-width: 680px;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+
+/* ---------- 9. Skills ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--color-border);
+}
+
+.skills__group {
+  padding: 24px 28px;
+  border-right: 1px solid var(--color-border);
+}
+
+.skills__group:last-child {
+  border-right: none;
+}
+
+.skills__group-title {
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.skills__item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.skills__item:last-child {
+  border-bottom: none;
+}
+
+
+/* ---------- 10. Featured project ---------- */
+.project {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  border: 1px solid var(--color-border);
+}
+
+.project__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.board {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #2a2825;
+}
+
+.board__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid #3a3733;
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: var(--color-text-faint);
+}
+
+.board__hole {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #3a3733;
+  border-radius: 50%;
+}
+
+.board__hole--top-left     { top: 12px;    left: 12px; }
+.board__hole--top-right    { top: 12px;    right: 12px; }
+.board__hole--bottom-left  { bottom: 12px; left: 12px; }
+.board__hole--bottom-right { bottom: 12px; right: 12px; }
+
+.project__content {
+  padding: 36px 40px;
+}
+
+.project__name {
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.project__description {
+  max-width: 600px;
+  margin-bottom: 22px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.project__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
+/* ---------- 11. Contact + footer ---------- */
+.contact__text {
+  margin-top: -20px;
+  margin-bottom: 32px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer {
+  padding: 60px 0 40px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-faint);
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__group {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .skills__group:last-child {
+    border-bottom: none;
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project__visual {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project__content {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 80px 0;
+  }
+
+  .about {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* Colour tokens — override to re-skin the effect:
+   --ink    main text colour (defaults to currentColor)
+   --ink-2  primary accent   --ink-3  secondary accent */
+:root { --ink: currentColor; --ink-2: #FF4FD8; --ink-3: #4FF8FF; }
+
+/* 06 Chromia — brushed-metal letters with a passing sheen */
+.fx-chrome {
+  font: 600 32px/1.1 "JetBrains Mono", monospace;
+  letter-spacing: .06em;
+  background: linear-gradient(105deg,
+      color-mix(in srgb, var(--ink) 40%, transparent) 0 38%,
+      var(--ink) 47%,
+      #fff 50%,
+      var(--ink) 53%,
+      color-mix(in srgb, var(--ink) 40%, transparent) 62% 100%
+    ) 0 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-chrome 2.8s ease-in-out infinite;
+}
+@keyframes fx-chrome {
+  0%   { background-position: 130% 0; }
+  60%, 100% { background-position: -130% 0; }
+}

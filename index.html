@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Mehran Bayyüz — full-stack developer bridging hardware and software."
+    />
+    <title>Mehran Bayyüz</title>
+
+    <!-- Paints the page black immediately, so there is no white flash while style.css loads -->
+    <style>
+      html { background-color: #000; }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- If JavaScript is turned off, skip the intro and show everything -->
+    <noscript>
+      <style>
+        .intro { display: none; }
+        .reveal { opacity: 1; }
+      </style>
+    </noscript>
+  </head>
+
+  <body>
+    <!-- ================= INTRO ================= -->
+    <div class="intro intro--waiting" id="intro">
+      <div class="intro__word-wrapper">
+        <p class="intro__word" id="intro-word">Mehran</p>
+        <div class="intro__box"></div>
+      </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar reveal" style="--delay: 0s">
+      <div class="container navbar__inner">
+        <a href="#top" class="navbar__brand">
+          <img src="ataturk.svg" alt="" class="navbar__logo" />
+          <span>M. Bayyüz</span>
+        </a>
+
+        <nav class="navbar__links" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#project">Project</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <span class="navbar__badge">● Hokkaido-JP</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section id="top" class="hero">
+        <div class="container hero__inner">
+          <div class="hero__text">
+            <p class="hero__label reveal" style="--delay: 0.3s">
+              Student · Full-Stack · Hokkaido, JP
+            </p>
+
+            <h1 class="hero__name reveal" style="--delay: 0.4s">
+              Mehran<br />Bayyüz
+            </h1>
+
+            <p class="hero__tagline reveal" style="--delay: 0.6s">
+              Student &amp; Full-Stack Contributor — bridging hardware and
+              software, from firmware to interface.
+            </p>
+
+            <div class="hero__buttons reveal" style="--delay: 0.75s">
+              <a href="#experience" class="button button--primary">View Experience</a>
+              <a href="#contact" class="button button--outline">Contact</a>
+            </div>
+          </div>
+
+          <!-- Dossier card -->
+          <aside class="profile-card reveal" style="--delay: 0.5s" aria-label="Profile summary">
+            <div class="profile-card__header">
+              <p class="profile-card__caption">Profile — Dossier</p>
+              <p class="profile-card__handle">mehran@hiu</p>
+            </div>
+
+            <ul class="profile-card__stats">
+              <li class="profile-card__stat reveal" style="--delay: 0.9s">
+                <span class="profile-card__stat-value">5</span>
+                <span class="profile-card__stat-label">Collective</span>
+              </li>
+              <li class="profile-card__stat reveal" style="--delay: 1s">
+                <span class="profile-card__stat-value">5</span>
+                <span class="profile-card__stat-label">Languages</span>
+              </li>
+              <li class="profile-card__stat reveal" style="--delay: 1.1s">
+                <span class="profile-card__stat-value">4</span>
+                <span class="profile-card__stat-label">Roles held</span>
+              </li>
+              <li class="profile-card__stat reveal" style="--delay: 1.2s">
+                <span class="profile-card__stat-value">19</span>
+                <span class="profile-card__stat-label">Uptime yrs</span>
+              </li>
+            </ul>
+
+            <!-- Terminal rows: change the text here whenever you want -->
+            <dl class="profile-card__terminal">
+              <div class="profile-card__row"><dt>os</dt><dd>Arch Linux x86_64</dd></div>
+              <div class="profile-card__row"><dt>host</dt><dd>sheanous-net</dd></div>
+              <div class="profile-card__row"><dt>wm</dt><dd>niri (wayland)</dd></div>
+              <div class="profile-card__row"><dt>focus</dt><dd>embedded firmware & web interfaces</dd></div>
+              <div class="profile-card__row"><dt>role</dt><dd>full-stack</dd></div>
+              <div class="profile-card__row"><dt>faculty</dt><dd>info media, hiu</dd></div>
+            </dl>
+
+            <div class="profile-card__bar" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section id="about" class="section">
+        <div class="container">
+          <p class="section__label">00 // About</p>
+          <h2 class="section__title">About</h2>
+
+          <div class="about">
+            <!-- Placeholder avatar. Swap this div for an <img> when you have a photo -->
+            <div class="about__avatar" aria-hidden="true">M.B</div>
+
+            <p class="about__text">
+              I'm an Uyghur student at Hokkaido Information University, studying in the
+              Information Media Faculty. Previously, I co-lead MERGEN, an 8-person indie
+              tech collective — connecting the physical and digital sides of a product.
+              In my free time, I build retro-hardware projects and tinker with custom
+              firmware and Linux systems.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <section id="experience" class="section">
+        <div class="container">
+          <p class="section__label">01 // Experience</p>
+          <h2 class="section__title">Where I've Contributed</h2>
+
+          <ol class="experience-list">
+            <li class="experience">
+              <span class="experience__index">04</span>
+              <div>
+                <p class="experience__period">Feb 2024 — Aug 2026</p>
+                <p class="experience__company">MERGEN</p>
+                <h3 class="experience__role">Co-Lead &amp; Full-Stack Contributor</h3>
+                <span class="tag">Indie Tech Collective</span>
+                <p class="experience__description">
+                  Co-led an agile 8-person indie tech collective, overseeing
+                  cross-functional workflows from low-level development to high-level
+                  system design. Bridged the gap between hardware and software by
+                  integrating custom web interfaces with low-level firmware systems.
+                  Maintained a highly versatile role, contributing heavily to software
+                  development, UI/UX design, and project planning.
+                </p>
+              </div>
+            </li>
+
+            <li class="experience">
+              <span class="experience__index">03</span>
+              <div>
+                <p class="experience__period">Jul 2025 — Sep 2025</p>
+                <p class="experience__company">Archura</p>
+                <h3 class="experience__role">Backend &amp; Bot Developer</h3>
+                <span class="tag">Backend Engineering</span>
+                <p class="experience__description">
+                  Designed and implemented asynchronous Discord bots utilizing Python's
+                  discord.py library. Developed a modular and reusable template to
+                  streamline development workflows for other developers within the
+                  group.
+                </p>
+              </div>
+            </li>
+
+            <li class="experience">
+              <span class="experience__index">02</span>
+              <div>
+                <p class="experience__period">Dec 2023 — Oct 2024</p>
+                <p class="experience__company">Gräver</p>
+                <h3 class="experience__role">Backend Developer</h3>
+                <span class="tag">Automation &amp; Bots</span>
+                <p class="experience__description">
+                  Developed, debugged, and maintained feature-rich Discord automation
+                  bots using Python. Implemented efficient event-driven programming
+                  patterns to handle high-concurrency event loops in community servers.
+                </p>
+              </div>
+            </li>
+
+            <li class="experience">
+              <span class="experience__index">01</span>
+              <div>
+                <p class="experience__period">Aug 2023 — Nov 2023</p>
+                <p class="experience__company">Rained</p>
+                <h3 class="experience__role">Visual Designer</h3>
+                <span class="tag">Design &amp; Branding</span>
+                <p class="experience__description">
+                  Created and conceptualized digital promotional posters and visual
+                  assets for the community server. Maintained visual consistency and
+                  branding across community platforms to enhance user engagement.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills" class="section">
+        <div class="container">
+          <p class="section__label">02 // Skills</p>
+          <h2 class="section__title">What I Work With</h2>
+
+          <div class="skills">
+            <div class="skills__group">
+              <h3 class="skills__group-title">Languages</h3>
+              <ul>
+                <li class="skills__item">JavaScript</li>
+                <li class="skills__item">TypeScript</li>
+                <li class="skills__item">Python</li>
+                <li class="skills__item">HTML</li>
+                <li class="skills__item">CSS</li>
+              </ul>
+            </div>
+
+            <div class="skills__group">
+              <h3 class="skills__group-title">Frameworks &amp; Tools</h3>
+              <ul>
+                <li class="skills__item">discord.py</li>
+                <li class="skills__item">aiosqlite</li>
+                <li class="skills__item">Linux</li>
+                <li class="skills__item">async</li>
+                <li class="skills__item">Figma</li>
+              </ul>
+            </div>
+
+            <div class="skills__group">
+              <h3 class="skills__group-title">Design &amp; Systems</h3>
+              <ul>
+                <li class="skills__item">Firmware Integration</li>
+                <li class="skills__item">System Architecture</li>
+                <li class="skills__item">Async Programming</li>
+                <li class="skills__item">Branding</li>
+                <li class="skills__item">UI/UX Design</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURED PROJECT ================= -->
+      <section id="project" class="section">
+        <div class="container">
+          <p class="section__label">03 // Featured Project</p>
+          <h2 class="section__title">ZEPHYR, A Modular Telemetry Device</h2>
+
+          <article class="project">
+            <!-- Little board drawing made with CSS only -->
+            <div class="project__visual" aria-hidden="true">
+              <div class="board">
+                <span class="board__hole board__hole--top-left"></span>
+                <span class="board__hole board__hole--top-right"></span>
+                <span class="board__hole board__hole--bottom-left"></span>
+                <span class="board__hole board__hole--bottom-right"></span>
+                <div class="board__chip">ESP32-S3</div>
+              </div>
+            </div>
+
+            <div class="project__content">
+              <h3 class="project__name">ZEPHYR</h3>
+              <p class="project__description">
+                A modular ESP32-based telemetry board developed at MERGEN. Equipped with
+                barometric pressure, differential airspeed, tri-axial accelerometer, and
+                temperature sensors, it logs synchronized, timestamped data to an SD card
+                — enabling precise before/after benchmarking of RC aircraft.
+              </p>
+
+              <ul class="project__chips">
+                <li class="tag">ESP32-S3</li>
+                <li class="tag">BMP390</li>
+                <li class="tag">ADXL345</li>
+                <li class="tag">DS18B20</li>
+                <li class="tag">MS4525DO</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact" class="section">
+        <div class="container">
+          <p class="section__label">04 // Contact</p>
+          <h2 class="section__title">Let's Build Something</h2>
+
+          <p class="contact__text">Open to collaborations and interesting problems.</p>
+
+          <!-- TODO: put your real links here -->
+          <div class="contact__links">
+            <a class="button button--outline" href="mailto:mehranbayyuz@proton.me">Email</a>
+            <a class="button button--outline" href="https://www.instagram.com/bayyuz.py?stkn=dzVha2NhMmQ0aWh6" target="_blank" rel="noreferrer">Instagram</a>
+            <a class="button button--outline" href="https://www.linkedin.com/in/mehran-bayyüz-92030b352?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© 2026 Mehran Bayyüz</span>
+        <span>Hokkaido, Japan</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
