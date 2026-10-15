@@ -1,20 +1,21 @@
 /* ==========================================================
-   Table of contents
-   1. Design tokens + reset
-   2. Shared pieces (container, button, tag, section)
-   3. Intro
-   4. Reveal animation
-   5. Navbar
-   6. Hero + profile card
-   7. About
-   8. Experience
-   9. Skills
-   10. Featured project
-   11. Contact + footer
+   ichjerikljer
+   1. design tokens + reset
+   2. shared pieces (container, button, tag and all that)
+   3. intro
+   4. reveal animation
+   5. navbar
+   6. hero + profile card
+   7. about
+   8. experience
+   9. skills
+   10. featured project
+   11. contact + footer
    ========================================================== */
 
-
-/* ---------- 1. Design tokens + reset ---------- */
+/* ---------------------------------------------- */
+/* ---------- 1. design tokens + reset ---------- */
+/* ---------------------------------------------- */
 :root {
   --color-bg: #000000;
   --color-surface: #080808;
@@ -41,7 +42,6 @@
 
 html {
   scroll-behavior: smooth;
-  /* so sections don't hide under the sticky navbar */
   scroll-padding-top: var(--navbar-height);
 }
 
@@ -69,7 +69,9 @@ ol {
 }
 
 
+/* -------------------------------------- */
 /* ---------- 2. Shared pieces ---------- */
+/* -------------------------------------- */
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -135,7 +137,9 @@ ol {
 }
 
 
+/* ------------------------------ */
 /* ---------- 3. Intro ---------- */
+/* ------------------------------ */
 .intro {
   position: fixed;
   inset: 0;
@@ -147,7 +151,6 @@ ol {
   transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Last step: the whole black screen slides up */
 .intro--leave {
   transform: translateY(-100%);
 }
@@ -165,7 +168,6 @@ ol {
   letter-spacing: -0.02em;
 }
 
-/* Before the font is ready the word stays hidden, then it fades in */
 .intro--waiting .intro__word {
   opacity: 0;
 }
@@ -174,7 +176,6 @@ ol {
   animation: intro-fade-in 0.8s ease both;
 }
 
-/* The box that covers the word */
 .intro__box {
   position: absolute;
   inset: 0;
@@ -184,12 +185,10 @@ ol {
   transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Box grows from the left and covers the word */
 .intro--cover .intro__box {
   transform: scaleX(1);
 }
 
-/* Box shrinks towards the right and uncovers the new word */
 .intro--reveal .intro__box,
 .intro--leave .intro__box {
   transform: scaleX(0);
@@ -202,9 +201,11 @@ ol {
 }
 
 
+/* ---------------------------------------- */
 /* ---------- 4. Reveal animation ----------
    Anything with class "reveal" is invisible until script.js adds
    "ready" to <body>. Each element sets its own --delay in the HTML. */
+/* ---------------------------------------- */
 .reveal {
   opacity: 0;
 }
@@ -220,7 +221,9 @@ body.ready .reveal {
 }
 
 
+/* ------------------------------- */
 /* ---------- 5. Navbar ---------- */
+/* ------------------------------- */
 .navbar {
   position: sticky;
   top: 0;
@@ -248,7 +251,7 @@ body.ready .reveal {
 
 .navbar__logo {
   width: 28px;
-  height: auto; /* keeps the logo's proportions */
+  height: auto; 
 }
 
 .navbar__links {
@@ -274,7 +277,9 @@ body.ready .reveal {
 }
 
 
+/* -------------------------------------------- */
 /* ---------- 6. Hero + profile card ---------- */
+/* -------------------------------------------- */
 .hero {
   padding: 40px 0 140px;
 }
@@ -318,7 +323,9 @@ body.ready .reveal {
   gap: 12px;
 }
 
+/* -------------------- */
 /* --- profile card --- */
+/* -------------------- */
 .profile-card {
   width: 100%;
   max-width: 460px;
@@ -403,7 +410,9 @@ body.ready .reveal {
 .profile-card__bar span:nth-child(4) { background-color: #ffffff; }
 
 
+/* ------------------------------ */
 /* ---------- 7. About ---------- */
+/* ------------------------------ */
 .about {
   display: flex;
   gap: 32px;
@@ -432,7 +441,9 @@ body.ready .reveal {
 }
 
 
+/* ----------------------------------- */
 /* ---------- 8. Experience ---------- */
+/* ----------------------------------- */
 .experience {
   display: grid;
   grid-template-columns: 50px 1fr;
@@ -479,7 +490,9 @@ body.ready .reveal {
 }
 
 
+/* ------------------------------- */
 /* ---------- 9. Skills ---------- */
+/* ------------------------------- */
 .skills {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -517,7 +530,9 @@ body.ready .reveal {
 }
 
 
+/* ------------------------------------------ */
 /* ---------- 10. Featured project ---------- */
+/* ------------------------------------------ */
 .project {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -594,7 +609,9 @@ body.ready .reveal {
 }
 
 
+/* ------------------------------------------ */
 /* ---------- 11. Contact + footer ---------- */
+/* ------------------------------------------ */
 .contact__text {
   margin-top: -20px;
   margin-bottom: 32px;
@@ -622,7 +639,9 @@ body.ready .reveal {
 }
 
 
+/* -------------------------------- */
 /* ---------- Responsive ---------- */
+/* -------------------------------- */
 @media (max-width: 960px) {
   .hero__inner {
     grid-template-columns: 1fr;
@@ -678,7 +697,7 @@ body.ready .reveal {
 
 
 
-
+/* ------------------- PLAYGROUND (UNUSED SHITS) ------------------- */
 
 
 /* Colour tokens — override to re-skin the effect:
