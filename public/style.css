@@ -702,10 +702,10 @@ body.ready .reveal {
 
 /* Colour tokens — override to re-skin the effect:
    --ink    main text colour (defaults to currentColor)
-   --ink-2  primary accent   --ink-3  secondary accent */
+   --ink-2  primary accent   --ink-3  secondary accent 
 :root { --ink: currentColor; --ink-2: #FF4FD8; --ink-3: #4FF8FF; }
 
-/* 06 Chromia — brushed-metal letters with a passing sheen */
+
 .fx-chrome {
   font: 600 32px/1.1 "JetBrains Mono", monospace;
   letter-spacing: .06em;
@@ -725,3 +725,7 @@ body.ready .reveal {
   0%   { background-position: 130% 0; }
   60%, 100% { background-position: -130% 0; }
 }
+
+*/
+
+
